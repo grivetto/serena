@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serena Franceri | Bungee Fly & Fitness</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --neon-yellow: #e6ff00;
+            --electric-purple: #9d00ff;
+            --black: #0d0d0d;
+            --white: #f8f8f8;
+            --grid-color: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            background-position: -1px -1px;
+        }
+
+        h1,
+        h2,
+        h3,
+        .display-text {
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            line-height: 0.9;
+            letter-spacing: 0.02em;
+        }
+
+        ::selection {
+            background: var(--electric-purple);
+            color: var(--neon-yellow);
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-size: 2rem;
+            color: var(--neon-yellow);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: -2px;
+            display: inline-block;
+            transform: rotate(-5deg);
+        }
+
+        /* Abstract Shapes Layer */
+        .shapes-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape-circle {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            border-radius: 50%;
+            border: 15px solid var(--electric-purple);
+            top: -10vw;
+            right: -10vw;
+            opacity: 0.5;
+        }
+
+        .shape-square {
+            position: absolute;
+            width: 30vw;
+            height: 30vw;
+            background-color: var(--neon-yellow);
+            bottom: 20%;
+            left: -5vw;
+            transform: rotate(15deg);
+            z-index: -1;
+        }
+
+        .dot-grid {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background-image: radial-gradient(var(--white) 2px, transparent 2px);
+            background-size: 20px 20px;
+            top: 40%;
+            right: 10%;
+            opacity: 0.3;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            align-items: center;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero-title-group {
+            grid-column: 2 / 10;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: clamp(6rem, 15vw, 18rem);
+            color: var(--white);
+            position: relative;
+            text-shadow: 4px 4px 0 var(--electric-purple);
+            margin-left: -2vw;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(3rem, 8vw, 8rem);
+            color: var(--neon-yellow);
+            -webkit-text-stroke: 2px var(--black);
+            margin-top: -4vw;
+            z-index: 2;
+            position: relative;
+            transform: translateX(10vw) rotate(-3deg);
+        }
+
+        .hero-image {
+            position: absolute;
+            bottom: -5%;
+            right: 0;
+            width: 55vw;
+            max-width: 800px;
+            min-width: 400px;
+            z-index: 5;
+            filter: drop-shadow(-20px 20px 0 var(--neon-yellow));
+            transform: rotate(5deg);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            /* Placeholder for a dynamic image of Serena flying */
+        }
+
+        /* Marquee */
+        .marquee-container {
+            background: var(--electric-purple);
+            color: var(--neon-yellow);
+            padding: 1rem 0;
+            white-space: nowrap;
+            overflow: hidden;
+            border-top: 5px solid var(--black);
+            border-bottom: 5px solid var(--black);
+            transform: rotate(-2deg);
+            margin: 4rem -2rem;
+            box-shadow: 0 10px 30px rgba(157, 0, 255, 0.4);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            font-size: 3rem;
+            font-family: 'Anton', sans-serif;
+            text-transform: uppercase;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            position: relative;
+            padding: 8rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .philosophy-title {
+            font-size: clamp(4rem, 10vw, 8rem);
+            color: transparent;
+            -webkit-text-stroke: 3px var(--neon-yellow);
+            text-align: right;
+            transform: rotate(90deg);
+            transform-origin: right bottom;
+            position: absolute;
+            right: 2rem;
+            top: 10rem;
+            opacity: 0.5;
+            white-space: nowrap;
+        }
+
+        .philosophy-content {
+            background-color: var(--white);
+            color: var(--black);
+            padding: 3rem;
+            max-width: 600px;
+            position: relative;
+            margin-left: 10vw;
+            border: 10px solid var(--electric-purple);
+            box-shadow: 20px 20px 0 var(--black);
+            z-index: 10;
+        }
+
+        .philosophy-content h3 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--electric-purple);
+        }
+
+        .philosophy-content p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--neon-yellow);
+            color: var(--black);
+            text-decoration: none;
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            border: 4px solid var(--black);
+            transition: all 0.2s;
+            position: absolute;
+            bottom: -3rem;
+            right: -3rem;
+        }
+
+        .cta-btn:hover {
+            transform: translate(-5px, -5px);
+            box-shadow: 10px 10px 0 var(--electric-purple);
+            background: var(--white);
+        }
+
+        /* Course Calendar - Collage Style */
+        .calendar {
+            padding: 10rem 2rem 5rem;
+            position: relative;
+        }
+
+        .calendar-header {
+            font-size: clamp(4rem, 8vw, 6rem);
+            text-align: center;
+            color: var(--neon-yellow);
+            margin-bottom: 6rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .collage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+
+        .collage-item {
+            background: var(--electric-purple);
+            border: 2px solid var(--neon-yellow);
+            padding: 2rem;
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .collage-item:nth-child(even) {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--electric-purple);
+            transform: rotate(3deg);
+            z-index: 2;
+        }
+
+        .collage-item:nth-child(odd) {
+            transform: rotate(-2deg);
+            z-index: 1;
+        }
+
+        .collage-item:hover {
+            transform: scale(1.05) rotate(0deg);
+            z-index: 20;
+            box-shadow: 15px 15px 0 var(--neon-yellow);
+        }
+
+        .day-badge {
+            background: var(--black);
+            color: var(--neon-yellow);
+            font-family: 'Anton', sans-serif;
+            font-size: 2rem;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            position: absolute;
+            top: -2rem;
+            left: -1rem;
+            transform: rotate(-10deg);
+            border: 2px solid var(--neon-yellow);
+        }
+
+        .collage-item:nth-child(even) .day-badge {
+            background: var(--electric-purple);
+            color: var(--white);
+            border-color: var(--black);
+        }
+
+        .class-title {
+            font-size: 2.5rem;
+            margin-top: 2rem;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .class-time {
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-top: 2px solid currentColor;
+            padding-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 5rem;
+            padding: 4rem 2rem;
+            background: var(--neon-yellow);
+            color: var(--black);
+            text-align: center;
+            border-top: 10px solid var(--electric-purple);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-logo {
+            font-family: 'Anton', sans-serif;
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-links a {
+            color: var(--black);
+            font-weight: 700;
+            margin: 0 1rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+            text-decoration-thickness: 3px;
+        }
+
+        .barcode {
+            margin-top: 3rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .hero-image {
+                bottom: -20%;
+                right: -10%;
+                opacity: 0.8;
+                width: 80vw;
+            }
+
+            .philosophy-content {
+                margin-left: 0;
+            }
+
+            .philosophy-title {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="shapes-container">
+        <div class="shape-circle"></div>
+        <div class="shape-square"></div>
+        <div class="dot-grid"></div>
+    </div>
+
+    <nav>
+        <div class="logo">S/F</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-title-group">
+            <h1 class="hero-title">BUNGEE</h1>
+            <h2 class="hero-subtitle">FLY & FITNESS</h2>
+        </div>
+
+        <!-- Placeholder for the dynamic Hero image of Serena -->
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2120&auto=format&fit=crop"
+                alt="Serena in volo con il Bungee" style="filter: grayscale(100%) contrast(150%); border-radius: 20px;">
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            ✦ ROMPI LE REGOLE DELLA GRAVITÀ ✦ SCOPRI IL TUO VOLO ✦ BUNGEE FITNESS RIBELLE ✦ ALLENATI CON STILE ✦ ENERGIA
+            PURA ✦
+            ROMPI LE REGOLE DELLA GRAVITÀ ✦ SCOPRI IL TUO VOLO ✦ BUNGEE FITNESS RIBELLE ✦ ALLENATI CON STILE ✦ ENERGIA
+            PURA ✦
+        </div>
+    </div>
+
+    <section class="philosophy">
+        <h2 class="philosophy-title">FILOSOFIA</h2>
+
+        <div class="philosophy-content">
+            <h3>LA FILOSOFIA DEL RIMBALZO</h3>
+            <p>Non seguiamo la griglia. Non seguiamo le regole della fisica convenzionale. Qui, l'allenamento diventa
+                arte del movimento aereo.</p>
+            <p>Ribalta la tua prospettiva. Usa la resistenza del bungee come se fosse il pennello con cui dipingere il
+                tuo spazio, brucia calorie con l'energia di chi non vuole semplicemente sudare, ma VOLARE.</p>
+
+            <a href="#prenota" class="cta-btn">Prenota il tuo volo</a>
+        </div>
+    </section>
+
+    <section class="calendar">
+        <h2 class="calendar-header">CALENDARIO CAOTICO</h2>
+
+        <div class="collage-grid">
+            <div class="collage-item">
+                <div class="day-badge">LUNEDÌ</div>
+                <h3 class="class-title">BUNGEE DANCE</h3>
+                <div class="class-time">
+                    <span>18:30 - 19:30</span>
+                    <span>CORE & CARDIO</span>
+                </div>
+            </div>
+
+            <div class="collage-item">
+                <div class="day-badge">MERCOLEDÌ</div>
+                <h3 class="class-title">GRAVITY KILLER</h3>
+                <div class="class-time">
+                    <span>19:00 - 20:00</span>
+                    <span>HIIT INTENSE</span>
+                </div>
+            </div>
+
+            <div class="collage-item">
+                <div class="day-badge">VENERDÌ</div>
+                <h3 class="class-title">ZEN & FLY</h3>
+                <div class="class-time">
+                    <span>17:30 - 18:30</span>
+                    <span>FLEX & RECOVERY</span>
+                </div>
+            </div>
+
+            <div class="collage-item">
+                <div class="day-badge">SABATO</div>
+                <h3 class="class-title">MASTERCLASS AEREA</h3>
+                <div class="class-time">
+                    <span>10:30 - 12:00</span>
+                    <span>ALL LEVELS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">SERENA FRANCERI</div>
+        <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Contatti</a>
+        </div>
+        <div class="barcode">
+            <svg width="200" height="50" viewBox="0 0 200 50">
+                <rect x="10" y="0" width="5" height="50" fill="currentColor" />
+                <rect x="25" y="0" width="10" height="50" fill="currentColor" />
+                <rect x="40" y="0" width="2" height="50" fill="currentColor" />
+                <rect x="50" y="0" width="15" height="50" fill="currentColor" />
+                <rect x="75" y="0" width="5" height="50" fill="currentColor" />
+                <rect x="90" y="0" width="3" height="50" fill="currentColor" />
+                <rect x="110" y="0" width="12" height="50" fill="currentColor" />
+                <rect x="135" y="0" width="8" height="50" fill="currentColor" />
+                <rect x="150" y="0" width="4" height="50" fill="currentColor" />
+                <rect x="165" y="0" width="18" height="50" fill="currentColor" />
+                <rect x="190" y="0" width="6" height="50" fill="currentColor" />
+            </svg>
+        </div>
+    </footer>
+</body>
+
+</html>
